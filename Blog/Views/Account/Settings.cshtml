@@ -1,0 +1,14 @@
+﻿@model User
+@{
+    ViewData["Title"] = "Налаштування облікового запису";
+}
+
+<div class="container px-4 py-5" id="hanging-icons">
+    <h3 class="pb-2 border-bottom">Налаштування акаунту - @Model.UserName</h3>
+    <div class="list-group">
+        <a class="list-group-item list-group-item-action" asp-controller="Admin" asp-action="Edit" asp-route-id="@Model.Id">Змінити особисті дані</a>
+        <a class="list-group-item list-group-item-action" asp-controller="Account" asp-action="ChangePassword" asp-route-id="@Model.Id">Змінити пароль</a>
+        <a class="list-group-item list-group-item-action" asp-controller="Account" asp-action="ChangePassword" asp-route-id="@Model.Id">Відновити пароль</a>
+
+    </div>
+</div>

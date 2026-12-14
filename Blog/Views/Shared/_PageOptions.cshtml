@@ -1,0 +1,66 @@
+﻿<!-- Скидання фільтрів-->
+<div class="card mb-4">
+    <div class="card-header">Фільтри</div>
+    <div class="card-body">
+        <div class="input-group align-items-center">
+            <ul class="list-unstyled mb-0">
+                @if (Model.Options.SearchTerm is not null)
+                {
+                    <li><b>Пошук:</b> @Model.Options.SearchTerm</li>
+                }
+                @if (Model.CategoryId is not null)
+                {
+                    <li><b>Категорія:</b> @Model.CategoryName</li>
+                }
+                @if (Model.Options.OrderPropertyName is not null)
+                {
+                    <li><b>Сортування:</b> @Model.Options.OrderName</li>
+                }
+                <li><b>Поточна сторінка:</b> @Model.CurrentPage</li>
+                <li><b>Публікацій на сторінку:</b> @Model.PageSize</li>
+                <li><b>Усього публікацій:</b> @Model.TotalItems</li>
+            </ul>
+        </div><br />
+        <a href="@ViewContext.HttpContext.Request.Path" class="btn btn-outline-primary">Скинути фільтри</a>
+    </div>
+</div>
+
+
+<!-- Віджет пошуку-->
+<div class="card mb-4">
+    <div class="card-header">Пошук</div>
+    <div class="card-body">
+        <div class="input-group">
+            <input form="pageform" class="form-control" name="options.searchterm" placeholder="Напишіть, що шукати..." value="@Model.Options.SearchTerm" />
+            <button form="pageform" class="btn btn-primary" type="submit">Пошук</button>
+        </div>
+    </div>
+</div>
+
+<!-- Сортування-->
+<div class="card mb-4">
+    <div class="card-header">Сортування</div>
+    <div class="card-body">
+        <div class="input-group">
+            <select form="pageform" name="options.OrderPropertyName" class="form-control">
+                @foreach (string s in ViewBag.sorts as string[])
+                {
+                    string value = s.IndexOf('.') == -1 ? s : s.Substring(s.IndexOf('.') + 1);
+                    <option value="@s" selected="@(Model.Options.OrderPropertyName == s)">
+                        @(
+                            value switch
+                            {
+                                "Title" => "Назва",
+                                "TotalViews" => "Перегляди",
+                                "CreatedAt" => "Дата публікації",
+                                "" => "Не вибрано",
+                                _ => value
+                            }
+                            )
+                    </option>
+                }
+            </select>
+            <button form="pageform" class="btn btn-primary" type="submit">Сортування</button>
+        </div>
+    </div>
+</div>

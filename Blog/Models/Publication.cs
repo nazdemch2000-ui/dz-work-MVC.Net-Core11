@@ -1,0 +1,16 @@
+﻿public class Publication
+{
+    public Guid Id { get; set; }
+    public string Title { get; set; } = string.Empty;
+    public string Description { get; set; } = string.Empty;
+    public string? FullImageName { get; set; }
+    public string? Image { get; set; }
+    public DateTime CreatedAt { get; set; }
+    public string? SeoDescription { get; set; }
+    public string? Keywords { get; set; }
+    public long TotalViews { get; set; }
+
+    public virtual ICollection<Category> Categories { get; set; } = new List<Category>();
+}
+
+
